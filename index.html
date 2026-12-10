@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sabor do Sertão: Autêntica comida nordestina em Vila Mariana, SP. Baião de dois, carne de sol e tapioca com o verdadeiro sabor que abraça. Reserve ou peça delivery.">
+    <title>Sabor do Sertão | Comida Nordestina Autêntica em SP</title>
+    
+    <!-- 🚨 ATENÇÃO: ATUALIZE AQUI: Schema.org LocalBusiness para SEO Local -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Sabor do Sertão",
+      "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&q=80",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua dos Camarás, 123",
+        "addressLocality": "São Paulo",
+        "addressRegion": "SP",
+        "postalCode": "04101-100",
+        "addressCountry": "BR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -23.5874,
+        "longitude": -46.6382
+      },
+      "telephone": "+5511999998888",
+      "servesCuisine": "Nordestina",
+      "priceRange": "R$ 40 - R$ 90",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "11:30",
+          "closes": "23:00"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fontes: Playfair Display (Serif) + Manrope (Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           1. VARIÁVEIS E RESET (Design System)
+           ========================================= */
+        :root {
+            --color-cream: #F9F7F2;
+            --color-terracotta: #C8553D;
+            --color-green: #2A5A46;
+            --color-dark: #1A1A1A;
+            --color-gray: #6B7280;
+            --color-white: #FFFFFF;
+            
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Manrope', sans-serif;
+            
+            --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.08);
+            --radius-md: 12px;
+            --radius-lg: 24px;
+            
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --color-cream: #121212;
+            --color-dark: #F9F7F2;
+            --color-white: #1E1E1E;
+            --color-gray: #9CA3AF;
+            --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.3);
+            --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-cream);
+            color: var(--color-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Prevenção de CLS e Utilitários */
+        img { max-width: 100%; height: auto; display: block; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+        .text-gradient { background: linear-gradient(135deg, var(--color-terracotta), var(--color-green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        /* Tipografia Editorial */
+        h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; }
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+        h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
+        p { max-width: 65ch; margin-bottom: 1.5rem; color: var(--color-gray); }
+
+        /* =========================================
+           2. COMPONENTES GLOBAIS
+           ========================================= */
+        /* Textura Grain */
+        .grain-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none; z-index: 9999; mix-blend-mode: multiply;
+        }
+        [data-theme="dark"] .grain-overlay { mix-blend-mode: screen; opacity: 0.06; }
+
+        /* Scroll Progress Bar */
+        .scroll-progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--color-terracotta); width: 0%; z-index: 10001; transition: width 0.1s; }
+
+        /* Header Glassmorphism */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            padding: 16px 0; transition: var(--transition);
+        }
+        header.scrolled {
+            background: rgba(249, 247, 242, 0.85);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        [data-theme="dark"] header.scrolled { background: rgba(18, 18, 18, 0.85); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; cursor: pointer; user-select: none; }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--color-dark); font-weight: 500; font-size: 0.95rem; transition: var(--transition); }
+        .nav-links a:hover { color: var(--color-terracotta); }
+        
+        .theme-toggle { background: none; border: 1px solid var(--color-gray); border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--color-dark); transition: var(--transition); }
+        .theme-toggle:hover { border-color: var(--color-terracotta); color: var(--color-terracotta); }
+
+        /* Botões */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 14px 32px; border-radius: 50px; font-weight: 600; text-decoration: none;
+            transition: var(--transition); cursor: pointer; border: none; font-size: 1rem;
+        }
+        .btn-primary { background: var(--color-terracotta); color: white; box-shadow: 0 4px 14px rgba(200, 85, 61, 0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(200, 85, 61, 0.4); }
+        .btn-secondary { background: transparent; color: var(--color-dark); border: 2px solid var(--color-dark); }
+        .btn-secondary:hover { background: var(--color-dark); color: var(--color-cream); }
+
+        /* =========================================
+           3. SEÇÕES DA PÁGINA HOME
+           ========================================= */
+        .page { display: none; animation: fadeIn 0.5s ease; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; padding-top: 80px; position: relative; overflow: hidden;
+        }
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+        .hero-content { z-index: 2; }
+        .hero-content h1 span { font-style: italic; color: var(--color-terracotta); }
+        .hero-btns { display: flex; gap: 16px; margin-top: 32px; }
+        
+        .hero-image-wrapper { position: relative; z-index: 2; }
+        .hero-img { border-radius: var(--radius-lg); transform: rotate(2deg); box-shadow: var(--shadow-md); width: 100%; height: 500px; object-fit: cover; }
+        
+        /* Blobs Animados */
+        .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.4; z-index: 1; animation: float 10s infinite ease-in-out; }
+        .blob-1 { width: 400px; height: 400px; background: var(--color-terracotta); top: -10%; right: -10%; }
+        .blob-2 { width: 300px; height: 300px; background: var(--color-green); bottom: 10%; left: -5%; animation-delay: 2s; }
+        @keyframes float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(20px, -30px); } }
+
+        /* Cartões Flutuantes de Autoridade */
+        .float-card {
+            position: absolute; background: var(--color-white); padding: 16px 24px; border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md); display: flex; align-items: center; gap: 12px; z-index: 3;
+            animation: floatCard 6s infinite ease-in-out;
+        }
+        .float-card-1 { top: 10%; left: -20px; }
+        .float-card-2 { bottom: 15%; right: -20px; animation-delay: 3s; }
+        @keyframes floatCard { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .float-icon { font-size: 1.5rem; }
+        .float-text { font-size: 0.85rem; font-weight: 600; color: var(--color-dark); }
+        .float-sub { font-size: 0.75rem; color: var(--color-gray); font-weight: 400; }
+
+        /* Marquee */
+        .marquee { background: var(--color-dark); color: var(--color-cream); padding: 16px 0; overflow: hidden; white-space: nowrap; position: relative; }
+        .marquee-content { display: inline-block; animation: marquee 20s linear infinite; }
+        .marquee span { margin: 0 40px; font-family: var(--font-display); font-size: 1.2rem; font-style: italic; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* Faixa de Autoridade (Contadores) */
+        .authority { padding: 96px 0; margin-top: -40px; position: relative; z-index: 5; }
+        .counters-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .counter-card {
+            background: var(--color-white); padding: 32px; border-radius: var(--radius-md); text-align: center;
+            box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.03);
+        }
+        .counter-number { font-family: var(--font-display); font-size: 2.5rem; color: var(--color-terracotta); font-weight: 700; }
+        .counter-label { font-size: 0.9rem; color: var(--color-gray); margin-top: 8px; }
+
+        /* Seções Padrão */
+        .section { padding: 96px 0; }
+        .section-header { text-align: center; max-width: 700px; margin: 0 auto 64px; }
+
+        /* Destaque do Mês */
+        .highlight-card {
+            background: linear-gradient(135deg, var(--color-green), #1a3c2f); color: white;
+            border-radius: var(--radius-lg); padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+        }
+        .highlight-card h2, .highlight-card p { color: white; }
+        .highlight-card p { color: rgba(255,255,255,0.8); }
+        .badge { display: inline-block; background: var(--color-terracotta); color: white; padding: 6px 16px; border-radius: 50px; font-size: 0.8rem; font-weight: 700; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; }
+        .highlight-img { width: 100%; height: 350px; object-fit: cover; border-radius: var(--radius-md); transform: rotate(-3deg); border: 4px solid rgba(255,255,255,0.2); }
+
+        /* Grid de Serviços */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+        .service-card {
+            background: var(--color-white); border-radius: var(--radius-md); overflow: hidden;
+            box-shadow: var(--shadow-sm); transition: var(--transition); border: 1px solid rgba(0,0,0,0.03);
+        }
+        .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+        .service-img { width: 100%; height: 220px; object-fit: cover; transition: transform 0.5s ease; }
+        .service-card:hover .service-img { transform: scale(1.07); }
+        .service-body { padding: 24px; }
+        .service-price { color: var(--color-terracotta); font-weight: 700; font-size: 1.1rem; margin-top: 12px; display: block; }
+
+        /* Galeria Assimétrica */
+        .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 250px; gap: 16px; }
+        .gallery-item { position: relative; border-radius: var(--radius-md); overflow: hidden; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .gallery-item.wide { grid-column: span 2; }
+        .gallery-item.tall { grid-row: span 2; }
+        .gallery-overlay {
+            position: absolute; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: var(--transition);
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-text { color: white; font-family: var(--font-display); font-size: 1.2rem; font-style: italic; }
+
+        /* Depoimentos */
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+        .testimonial-card { background: var(--color-white); padding: 32px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); position: relative; }
+        .quote-icon { font-size: 3rem; color: var(--color-terracotta); opacity: 0.2; position: absolute; top: 16px; left: 24px; font-family: serif; }
+        .stars { color: #FBBF24; margin-bottom: 16px; }
+
+        /* FAQ Accordion */
+        .faq-item { border-bottom: 1px solid rgba(0,0,0,0.1); margin-bottom: 16px; }
+        .faq-question {
+            width: 100%; text-align: left; background: none; border: none; padding: 20px 0;
+            font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--color-dark);
+            cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+        }
+        .faq-icon { font-size: 1.5rem; transition: transform 0.3s ease; color: var(--color-terracotta); }
+        .faq-item.active .faq-icon { transform: rotate(45deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; color: var(--color-gray); }
+        .faq-item.active .faq-answer { max-height: 200px; padding-bottom: 20px; }
+
+        /* Formulário */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+        .form-group { margin-bottom: 24px; }
+        .form-label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; }
+        .form-input, .form-textarea {
+            width: 100%; padding: 14px; border: 1px solid rgba(0,0,0,0.1); border-radius: 8px;
+            background: var(--color-white); color: var(--color-dark); font-family: var(--font-body);
+            transition: var(--transition);
+        }
+        .form-input:focus, .form-textarea:focus { outline: none; border-color: var(--color-terracotta); box-shadow: 0 0 0 3px rgba(200, 85, 61, 0.1); }
+        .form-textarea { min-height: 120px; resize: vertical; }
+
+        /* Footer */
+        footer { background: var(--color-dark); color: var(--color-cream); padding: 64px 0 32px; margin-top: 96px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+        .footer h3 { color: white; margin-bottom: 24px; font-size: 1.2rem; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: var(--color-gray); text-decoration: none; transition: var(--transition); }
+        .footer-links a:hover { color: var(--color-terracotta); }
+        .copyright { text-align: center; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.1); color: var(--color-gray); font-size: 0.85rem; }
+
+        /* Mobile Sticky Bar */
+        .mobile-sticky-bar {
+            display: none; position: fixed; bottom: 0; left: 0; width: 100%; background: var(--color-white);
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1); padding: 12px 24px; z-index: 999;
+            justify-content: space-between; gap: 12px;
+        }
+        .mobile-sticky-bar .btn { flex: 1; padding: 12px; font-size: 0.9rem; }
+
+        /* Páginas Internas (Privacidade / Ética) */
+        .legal-content { max-width: 800px; margin: 120px auto 96px; padding: 0 24px; }
+        .legal-content h1 { margin-bottom: 32px; }
+        .legal-content h3 { margin-top: 32px; margin-bottom: 16px; color: var(--color-terracotta); }
+
+        /* Easter Egg: Chuva de Emojis */
+        .emoji-rain {
+            position: fixed; top: -50px; font-size: 24px; z-index: 10000; pointer-events: none;
+            animation: fall linear forwards;
+        }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        /* Responsividade */
+        @media (max-width: 968px) {
+            .hero-grid, .highlight-card, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+            .hero { text-align: center; padding-top: 120px; }
+            .hero-btns { justify-content: center; }
+            .hero-image-wrapper { margin-top: 48px; }
+            .counters-grid { grid-template-columns: 1fr 1fr; }
+            .gallery-grid { grid-template-columns: 1fr 1fr; }
+            .gallery-item.wide, .gallery-item.tall { grid-column: span 1; grid-row: span 1; }
+            .nav-links { display: none; } /* Simplificado para este exemplo single-file */
+        }
+        @media (max-width: 768px) {
+            .mobile-sticky-bar { display: flex; }
+            body { padding-bottom: 80px; } /* Espaço para a barra fixa */
+            .float-card { display: none; } /* Esconder em telas muito pequenas para evitar poluição */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Overlay de Textura e Barra de Progresso -->
+    <div class="grain-overlay"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container nav-container">
+            <div class="logo" id="siteLogo" onclick="handleLogoClick()">Sabor do <span class="text-gradient">Sertão</span></div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home')">Início</a></li>
+                <li><a href="#servicos" onclick="showPage('home')">Cardápio</a></li>
+                <li><a href="#sobre" onclick="showPage('home')">Sobre</a></li>
+                <li><a href="#contato" onclick="showPage('home')">Contato</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">🌙</button>
+        </div>
+    </header>
+
+    <main id="app">
+        <!-- =========================================
+             PÁGINA: HOME
+             ========================================= -->
+        <div id="home" class="page active">
+            <!-- Hero -->
+            <section class="hero">
+                <div class="blob blob-1"></div>
+                <div class="blob blob-2"></div>
+                <div class="container hero-grid">
+                    <div class="hero-content">
+                        <h1>O verdadeiro sabor que <span>abraça</span> sua alma.</h1>
+                        <p>Autêntica culinária nordestina no coração de Vila Mariana. Ingredientes selecionados, receitas de família e o calor do sertão em cada prato.</p>
+                        <div class="hero-btns">
+                            <a href="#contato" class="btn btn-primary">Reservar Mesa</a>
+                            <a href="#" id="heroWhatsapp" class="btn btn-secondary">Pedir Delivery</a>
+                        </div>
+                    </div>
+                    <div class="hero-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&q=80" alt="Baião de dois autêntico" class="hero-img" width="600" height="500" loading="eager" decoding="async">
+                        <div class="float-card float-card-1">
+                            <div class="float-icon">🏆</div>
+                            <div><div class="float-text">Premiado 2025</div><div class="float-sub">Melhor Comida Regional</div></div>
+                        </div>
+                        <div class="float-card float-card-2">
+                            <div class="float-icon">⭐</div>
+                            <div><div class="float-text">4.9/5 Estrelas</div><div class="float-sub">+2.000 avaliações</div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Marquee -->
+            <div class="marquee">
+                <div class="marquee-content">
+                    <span>Baião de Dois</span> • <span>Carne de Sol</span> • <span>Tapioca Recheada</span> • <span>Bobó de Camarão</span> • <span>Caldinho de Feijão</span> • <span>Baião de Dois</span> • <span>Carne de Sol</span> • <span>Tapioca Recheada</span> • <span>Bobó de Camarão</span> • <span>Caldinho de Feijão</span> •
+                </div>
+            </div>
+
+            <!-- Autoridade -->
+            <section class="authority">
+                <div class="container">
+                    <div class="counters-grid">
+                        <div class="counter-card">
+                            <div class="counter-number" data-target="8">0</div>
+                            <div class="counter-label">Anos de Tradição</div>
+                        </div>
+                        <div class="counter-card">
+                            <div class="counter-number" data-target="15000">0</div>
+                            <div class="counter-label">Clientes Felizes</div>
+                        </div>
+                        <div class="counter-card">
+                            <div class="counter-number" data-target="42">0</div>
+                            <div class="counter-label">Receitas Autênticas</div>
+                        </div>
+                        <div class="counter-card">
+                            <div class="counter-number" data-target="100">0</div>
+                            <div class="counter-label">% Ingredientes do Nordeste</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Destaque do Mês -->
+            <section class="section" id="sobre">
+                <div class="container">
+                    <div class="highlight-card">
+                        <div>
+                            <span class="badge">Edição Limitada</span>
+                            <h2>Festival da Carne de Sol com Nata</h2>
+                            <p>Durante este mês, traga a verdadeira experiência do interior para sua mesa. Carne de sol curada artesanalmente, servida com nata fresca, macaxeira frita e vinagrete especial da casa.</p>
+                            <a href="#contato" class="btn btn-primary" style="background: white; color: var(--color-green); margin-top: 16px;">Garantir minha reserva</a>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80" alt="Carne de sol com nata" class="highlight-img" width="500" height="350" loading="lazy" decoding="async">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Serviços / Cardápio -->
+            <section class="section" id="servicos" style="background: rgba(0,0,0,0.02);">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Nossos <span class="text-gradient">Clássicos</span></h2>
+                        <p>Pratos preparados com tempero de vó e ingredientes que viajam direto do Nordeste para sua mesa.</p>
+                    </div>
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <img src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?w=800&q=80" alt="Baião de Dois" class="service-img" width="400" height="220" loading="lazy" decoding="async">
+                            <div class="service-body">
+                                <h3>Baião de Dois Completo</h3>
+                                <p>Arroz, feijão de corda, queijo coalho, carne seca e farofa de manteiga.</p>
+                                <span class="service-price">R$ 58,00</span>
+                            </div>
+                        </div>
+                        <div class="service-card">
+                            <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=800&q=80" alt="Bobó de Camarão" class="service-img" width="400" height="220" loading="lazy" decoding="async">
+                            <div class="service-body">
+                                <h3>Bobó de Camarão</h3>
+                                <p>Creme de mandioca com camarões frescos, leite de coco e dendê.</p>
+                                <span class="service-price">R$ 89,00</span>
+                            </div>
+                        </div>
+                        <div class="service-card">
+                            <img src="https://images.unsplash.com/photo-1626804475297-411d863b5285?w=800&q=80" alt="Tapioca" class="service-img" width="400" height="220" loading="lazy" decoding="async">
+                            <div class="service-body">
+                                <h3>Tapioca da Terra</h3>
+                                <p>Goma fresca recheada com queijo coalho, charque e manteiga de garrafa.</p>
+                                <span class="service-price">R$ 32,00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Galeria -->
+            <section class="section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Ambiente e <span class="text-gradient">Detalhes</span></h2>
+                    </div>
+                    <div class="gallery-grid">
+                        <div class="gallery-item wide">
+                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="Restaurante" width="600" height="250" loading="lazy" decoding="async">
+                            <div class="gallery-overlay"><span class="gallery-text">Ambiente Acolhedor</span></div>
+                        </div>
+                        <div class="gallery-item tall">
+                            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80" alt="Prato" width="300" height="500" loading="lazy" decoding="async">
+                            <div class="gallery-overlay"><span class="gallery-text">Detalhes na Apresentação</span></div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80" alt="Bebida" width="300" height="250" loading="lazy" decoding="async">
+                            <div class="gallery-overlay"><span class="gallery-text">Caipirinhas Artesanais</span></div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1550966871-3ed3c47e2ce2?w=800&q=80" alt="Sobremesa" width="300" height="250" loading="lazy" decoding="async">
+                            <div class="gallery-overlay"><span class="gallery-text">Sobremesas Típicas</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Depoimentos -->
+            <section class="section" style="background: rgba(0,0,0,0.02);">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>O que dizem nossos <span class="text-gradient">convidados</span></h2>
+                    </div>
+                    <div class="testimonials-grid">
+                        <div class="testimonial-card">
+                            <div class="quote-icon">"</div>
+                            <div class="stars">★★★★★</div>
+                            <p>Me lembrou exatamente a comida da minha avó no interior do Ceará. O atendimento é impecável e o ambiente é lindo!</p>
+                            <strong>— Mariana S.</strong>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="quote-icon">"</div>
+                            <div class="stars">★★★★★</div>
+                            <p>Melhor carne de sol de São Paulo, sem exagero. A macaxeira é perfeita. Já virei cliente fiel e trago meus amigos.</p>
+                            <strong>— Ricardo O.</strong>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="quote-icon">"</div>
+                            <div class="stars">★★★★★</div>
+                            <p>Delivery super rápido e a comida chegou quentinha, como se tivesse acabado de sair do fogão a lenha. Recomendo!</p>
+                            <strong>— Fernanda L.</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ -->
+            <section class="section">
+                <div class="container" style="max-width: 800px;">
+                    <div class="section-header">
+                        <h2>Perguntas <span class="text-gradient">Frequentes</span></h2>
+                    </div>
+                    <div class="faq-container">
+                        <div class="faq-item">
+                            <button class="faq-question">O restaurante faz entregas na região? <span class="faq-icon">+</span></button>
+                            <div class="faq-answer"><p>Sim! Entregamos em toda a zona sul de São Paulo, incluindo Vila Mariana, Moema e Saúde, através do nosso WhatsApp ou iFood.</p></div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">As opções são muito apimentadas? <span class="faq-icon">+</span></button>
+                            <div class="faq-answer"><p>Não necessariamente. Nossos pratos são temperados com sabor, não com ardência. A pimenta é sempre servida à parte para você controlar.</p></div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">Vocês têm opções vegetarianas? <span class="faq-icon">+</span></button>
+                            <div class="faq-answer"><p>Sim! Temos um baião de dois vegetariano espetacular, além de tapiocas e saladas regionais deliciosas.</p></div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">Como faço para reservar uma mesa para aniversário? <span class="faq-icon">+</span></button>
+                            <div class="faq-answer"><p>Entre em contato pelo nosso WhatsApp com pelo menos 3 dias de antecedência. Temos pacotes especiais com decoração e bolo de macaxeira.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contato -->
+            <section class="section" id="contato" style="background: rgba(0,0,0,0.02);">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Vamos <span class="text-gradient">conversar?</span></h2>
+                        <p>Reserve sua mesa ou tire suas dúvidas. Respondemos em até 15 minutos.</p>
+                    </div>
+                    <div class="contact-grid">
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label class="form-label">Nome</label>
+                                <input type="text" class="form-input" id="formName" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Telefone (WhatsApp)</label>
+                                <input type="tel" class="form-input" id="formPhone" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Mensagem</label>
+                                <textarea class="form-textarea" id="formMessage" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar via WhatsApp</button>
+                            <p style="font-size: 0.8rem; margin-top: 12px; text-align: center;">Seus dados estão seguros e não serão compartilhados.</p>
+                        </form>
+                        <div style="padding: 32px; background: var(--color-white); border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
+                            <h3 style="margin-bottom: 24px;">Informações de Contato</h3>
+                            <p><strong>📍 Endereço:</strong><br>Rua dos Camarás, 123 - Vila Mariana, São Paulo - SP</p>
+                            <p><strong>📞 Telefone:</strong><br>(11) 99999-8888</p>
+                            <p><strong>✉️ E-mail:</strong><br>contato@sabordosertao.com.br</p>
+                            <p><strong>🕒 Horário:</strong><br>Ter a Dom: 11h30 às 23h</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================
+             PÁGINA: POLÍTICA DE PRIVACIDADE
+             ========================================= -->
+        <div id="privacy" class="page">
+            <div class="legal-content">
+                <h1>Política de Privacidade</h1>
+                <p>Última atualização: Dezembro de 2026. O "Sabor do Sertão" respeita sua privacidade e está em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018).</p>
+                
+                <h3>1. Controlador dos Dados</h3>
+                <p>Sabor do Sertão Ltda., CNPJ: 12.345.678/0001-90, com sede em São Paulo/SP.</p>
+                
+                <h3>2. Dados Coletados e Finalidade</h3>
+                <p>Coletamos nome, telefone e e-mail apenas para: (a) processar reservas de mesas; (b) realizar entregas de delivery; (c) enviar promoções, caso você tenha optado por receber.</p>
+                
+                <h3>3. Base Legal e Direitos do Titular</h3>
+                <p>O tratamento é baseado no consentimento e na execução de contrato. Você pode solicitar a exclusão ou alteração dos seus dados a qualquer momento pelo e-mail contato@sabordosertao.com.br.</p>
+                
+                <h3>4. Cookies</h3>
+                <p>Utilizamos cookies essenciais para o funcionamento do site e, com seu consentimento, cookies analíticos (Google Analytics) para melhorar sua experiência.</p>
+                
+                <button class="btn btn-secondary" onclick="showPage('home')" style="margin-top: 32px;">Voltar ao Início</button>
+            </div>
+        </div>
+
+        <!-- =========================================
+             PÁGINA: CÓDIGO DE ÉTICA
+             ========================================= -->
+        <div id="ethics" class="page">
+            <div class="legal-content">
+                <h1>Código de Ética e Transparência</h1>
+                <p>No Sabor do Sertão, acreditamos que a verdadeira culinária vai além do sabor: ela carrega responsabilidade social e ambiental.</p>
+                
+                <h3>Nossa Missão</h3>
+                <p>Levar a autêntica cultura nordestina para São Paulo, valorizando os produtores rurais do semiárido e promovendo o comércio justo.</p>
+                
+                <h3>Compromissos</h3>
+                <ul style="margin-left: 20px; color: var(--color-gray); margin-bottom: 24px;">
+                    <li>Compra direta de produtores familiares do Nordeste (queijo coalho, carne de sol, farinha).</li>
+                    <li>Zero desperdício: reaproveitamento integral de alimentos e compostagem de resíduos orgânicos.</li>
+                    <li>Ambiente de trabalho respeitoso, com remuneração justa e capacitação contínua da equipe.</li>
+                </ul>
+                
+                <h3>Canal de Denúncias</h3>
+                <p>Qualquer irregularidade pode ser reportada de forma anônima para etica@sabordosertao.com.br.</p>
+                
+                <button class="btn btn-secondary" onclick="showPage('home')" style="margin-top: 32px;">Voltar ao Início</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>Sabor do Sertão</h3>
+                    <p style="color: var(--color-gray);">Tradição, sabor e acolhimento no coração de Vila Mariana desde 2018.</p>
+                </div>
+                <div>
+                    <h3>Links Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showPage('home')">Início</a></li>
+                        <li><a href="#servicos" onclick="showPage('home')">Cardápio</a></li>
+                        <li><a href="#" onclick="showPage('privacy')">Política de Privacidade</a></li>
+                        <li><a href="#" onclick="showPage('ethics')">Código de Ética</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Redes Sociais</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://instagram.com" target="_blank">Instagram</a></li>
+                        <li><a href="https://facebook.com" target="_blank">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Sabor do Sertão. Todos os direitos reservados. CNPJ: 12.345.678/0001-90.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky Bar -->
+    <div class="mobile-sticky-bar">
+        <a href="#" id="mobileWhatsapp" class="btn btn-primary">WhatsApp</a>
+        <a href="tel:+5511999998888" class="btn btn-secondary">Ligar Agora</a>
+    </div>
+
+    <!-- =========================================
+         JAVASCRIPT
+         ========================================= -->
+    <script>
+        // =================================================================
+        // 🚨 PAINEL DE CONFIGURAÇÃO (EDITE APENAS OS VALORES ENTRE ASPAS)
+        // Após alterar, salve, faça commit no GitHub e o Vercel atualizará.
+        // =================================================================
+        const CONFIG = {
+            // 📱 Contato
+            whatsappNumber: "5511999998888", // Apenas números, com 55 e DDD
+            email: "contato@sabordosertao.com.br",
+            
+            // 📊 Marketing & Analytics (Deixe vazio "" se ainda não tiver)
+            ga4Id: "",           // Ex: "G-XXXXXXXXXX"
+            gtmId: "",           // Ex: "GTM-XXXXXXX"
+            metaPixelId: "",     // Ex: "1234567890"
+            googleAdsId: "",     // Ex: "AW-XXXXXXXXX"
+            
+            // 🌐 Domínio
+            siteUrl: "https://sabordosertao.vercel.app"
+        };
+        // =================================================================
+
+        // 1. Roteamento Simples (SPA)
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 2. Dark Mode
+        const themeToggle = document.getElementById('themeToggle');
+        const currentTheme = localStorage.getItem('gv_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        themeToggle.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+
+        themeToggle.addEventListener('click', () => {
+            const newTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('gv_theme', newTheme);
+            themeToggle.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        });
+
+        // 3. Header Glassmorphism & Scroll Progress
+        const header = document.getElementById('mainHeader');
+        const progressBar = document.getElementById('scrollProgress');
+        
+        window.addEventListener('scroll', () => {
+            // Header
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+            
+            // Progress Bar
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            progressBar.style.width = scrolled + "%";
+        });
+
+        // 4. Contadores Animados (Intersection Observer)
+        const counters = document.querySelectorAll('.counter-number');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = +entry.target.getAttribute('data-target');
+                    const duration = 2000; // ms
+                    const increment = target / (duration / 16);
+                    let current = 0;
+                    
+                    const updateCounter = () => {
+                        current += increment;
+                        if (current < target) {
+                            entry.target.textContent = Math.ceil(current).toLocaleString('pt-BR');
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            entry.target.textContent = target.toLocaleString('pt-BR') + (target === 100 ? '%' : '+');
+                        }
+                    };
+                    updateCounter();
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        counters.forEach(c => counterObserver.observe(c));
+
+        // 5. FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Fecha todos
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                
+                // Abre o clicado se não estava aberto
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // 6. Formulário Inteligente (LocalStorage + WhatsApp)
+        const form = document.getElementById('contactForm');
+        const formName = document.getElementById('formName');
+        const formPhone = document.getElementById('formPhone');
+        const formMessage = document.getElementById('formMessage');
+
+        // Carregar rascunho
+        if(localStorage.getItem('gv_form_name')) formName.value = localStorage.getItem('gv_form_name');
+        if(localStorage.getItem('gv_form_phone')) formPhone.value = localStorage.getItem('gv_form_phone');
+        if(localStorage.getItem('gv_form_message')) formMessage.value = localStorage.getItem('gv_form_message');
+
+        // Salvar rascunho
+        [formName, formPhone, formMessage].forEach(input => {
+            input.addEventListener('input', () => {
+                localStorage.setItem('gv_form_name', formName.value);
+                localStorage.setItem('gv_form_phone', formPhone.value);
+                localStorage.setItem('gv_form_message', formMessage.value);
+            });
+        });
+
+        // Enviar
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const utmSource = localStorage.getItem('gv_utm_source') || 'site_direto';
+            const text = `Olá! Meu nome é ${formName.value}.%0A%0A${formMessage.value}%0A%0A(Vim pelo: ${utmSource})`;
+            const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${text}`;
+            
+            // Limpar rascunho
+            localStorage.removeItem('gv_form_name');
+            localStorage.removeItem('gv_form_phone');
+            localStorage.removeItem('gv_form_message');
+            
+            window.open(url, '_blank');
+        });
+
+        // 7. Rastreamento de UTMs
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('utm_source')) {
+            localStorage.setItem('gv_utm_source', urlParams.get('utm_source'));
+        }
+        if (urlParams.has('utm_campaign')) {
+            localStorage.setItem('gv_utm_campaign', urlParams.get('utm_campaign'));
+        }
+
+        // Atualizar links do WhatsApp com o número do CONFIG
+        document.getElementById('heroWhatsapp').href = `https://wa.me/${CONFIG.whatsappNumber}?text=Olá! Gostaria de fazer um pedido.`;
+        document.getElementById('mobileWhatsapp').href = `https://wa.me/${CONFIG.whatsappNumber}?text=Olá! Vim pelo site e gostaria de mais informações.`;
+
+        // 8. Consentimento de Cookies e Analytics (Mock)
+        function initAnalytics() {
+            if (localStorage.getItem('gv_consent') === 'accepted') {
+                if (CONFIG.ga4Id) console.log(`GA4 Iniciado: ${CONFIG.ga4Id}`);
+                if (CONFIG.metaPixelId) console.log(`Pixel Iniciado: ${CONFIG.metaPixelId}`);
+                // Aqui entrariam os scripts reais de injeção de <script>
+            }
+        }
+        // Simula consentimento para fins de demonstração (em produção, usar um banner real)
+        if (!localStorage.getItem('gv_consent')) {
+            localStorage.setItem('gv_consent', 'accepted'); 
+        }
+        initAnalytics();
+
+        // 9. Easter Egg: Chuva de Emojis (3 cliques no logo)
+        let logoClicks = 0;
+        let clickTimer;
+        const emojis = ['🌶️', '🧀', '🥥', '☀️', '🌵', '🍲'];
+        
+        function handleLogoClick() {
+            logoClicks++;
+            clearTimeout(clickTimer);
+            clickTimer = setTimeout(() => { logoClicks = 0; }, 800);
+            
+            if (logoClicks === 3) {
+                logoClicks = 0;
+                triggerEmojiRain();
+            }
+        }
+
+        function triggerEmojiRain() {
+            for (let i = 0; i < 40; i++) {
+                const emoji = document.createElement('div');
+                emoji.classList.add('emoji-rain');
+                emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                emoji.style.left = Math.random() * 100 + 'vw';
+                emoji.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                emoji.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                document.body.appendChild(emoji);
+                
+                setTimeout(() => emoji.remove(), 4000);
+            }
+        }
+    </script>
+</body>
+</html>
